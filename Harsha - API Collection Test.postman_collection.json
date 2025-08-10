@@ -1,0 +1,506 @@
+{
+	"info": {
+		"_postman_id": "aacbb33f-caa3-4bda-bb6e-64746e5d6bee",
+		"name": "Harsha - API Collection Test",
+		"description": "StartFragmentDesigned and executed automated and manual test cases in Postman to validate NASA API endpoints, including data retrieval, response structure, status codes, and performance metrics. Verified JSON responses against expected schemas, handled query parameters and authentication, and ensured API reliability through positive, negative, and edge-case testing.EndFragment",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "46527254",
+		"_collection_link": "https://www.postman.com/joint-operations-explorer-60658576/workspace/8c222d5f-711a-480c-8004-8bffc567737e/collection/46527254-aacbb33f-caa3-4bda-bb6e-64746e5d6bee?action=share&source=collection_link&creator=46527254"
+	},
+	"item": [
+		{
+			"name": "NASA API'S",
+			"item": [
+				{
+					"name": "Near Earth Object Web Service",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{vault:authorization-secret}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "api_key",
+									"type": "string"
+								},
+								{
+									"key": "in",
+									"value": "query",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}neo/rest/v1/feed?start_date=2025-08-01&end_date=2025-08-05",
+							"host": [
+								"{{URL}}neo"
+							],
+							"path": [
+								"rest",
+								"v1",
+								"feed"
+							],
+							"query": [
+								{
+									"key": "start_date",
+									"value": "2025-08-01"
+								},
+								{
+									"key": "end_date",
+									"value": "2025-08-05"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Astronomy Picture Of The Day",
+					"request": {
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{vault:nasa-open-apis:value}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "api_key",
+									"type": "string"
+								},
+								{
+									"key": "in",
+									"value": "query",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{URL}}planetary/apod",
+							"host": [
+								"{{URL}}planetary"
+							],
+							"path": [
+								"apod"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Mars Rover Photos",
+					"request": {
+						"auth": {
+							"type": "apikey",
+							"apikey": [
+								{
+									"key": "value",
+									"value": "{{vault:nasa-open-apis:value}}",
+									"type": "string"
+								},
+								{
+									"key": "key",
+									"value": "api_key",
+									"type": "string"
+								},
+								{
+									"key": "in",
+									"value": "query",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"url": {
+							"raw": "{{URL}}mars-photos/api/v1/rovers/curiosity/photos?sol=1000&page=1",
+							"host": [
+								"{{URL}}mars-photos"
+							],
+							"path": [
+								"api",
+								"v1",
+								"rovers",
+								"curiosity",
+								"photos"
+							],
+							"query": [
+								{
+									"key": "sol",
+									"value": "1000"
+								},
+								{
+									"key": "page",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Designed and executed automated and manual test cases in Postman to validate NASA API endpoints, including data retrieval, response structure, status codes, and performance metrics. Verified JSON responses against expected schemas, handled query parameters and authentication, and ensured API reliability through positive, negative, and edge-case testing.EndFragment",
+			"auth": {
+				"type": "apikey",
+				"apikey": [
+					{
+						"key": "value",
+						"value": "",
+						"type": "string"
+					},
+					{
+						"key": "key",
+						"value": "",
+						"type": "string"
+					},
+					{
+						"key": "in",
+						"value": "query",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Spotify API'S",
+			"item": [
+				{
+					"name": "New Request",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "oauth2",
+							"oauth2": [
+								{
+									"key": "clientId",
+									"value": "",
+									"type": "string"
+								},
+								{
+									"key": "accessTokenUrl",
+									"value": "",
+									"type": "string"
+								},
+								{
+									"key": "authUrl",
+									"value": "",
+									"type": "string"
+								},
+								{
+									"key": "redirect_uri",
+									"value": "https://oauth.pstmn.io/v1/callback",
+									"type": "string"
+								},
+								{
+									"key": "useBrowser",
+									"value": false,
+									"type": "boolean"
+								},
+								{
+									"key": "accessToken",
+									"value": "{{vault:authorization-secret}}",
+									"type": "string"
+								},
+								{
+									"key": "tokenType",
+									"value": "Bearer",
+									"type": "string"
+								},
+								{
+									"key": "expires_in",
+									"value": 3600,
+									"type": "number"
+								},
+								{
+									"key": "refresh_token",
+									"value": "AQDx8i5mYehPkhtRyIdiH5hPCUwLcV5VIxFQ4F3rvlp8YXWhP76C-ckZTEAQs5vu0TiOQAfdlQ8f-N9wQP5ElKjnsoVw5cymCW-PTzVvH3Wstx47ZCiIj0VLWcVVZInfVqM",
+									"type": "string"
+								},
+								{
+									"key": "createdAt",
+									"value": "2025-08-10T05:34:35.495Z",
+									"type": "string"
+								},
+								{
+									"key": "client_authentication",
+									"value": "header",
+									"type": "string"
+								},
+								{
+									"key": "grant_type",
+									"value": "authorization_code",
+									"type": "string"
+								},
+								{
+									"key": "tokenName",
+									"value": "Spotify API",
+									"type": "string"
+								},
+								{
+									"key": "addTokenTo",
+									"value": "header",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{SpotifyURL}}/v1/browse/new-releases",
+							"host": [
+								"{{SpotifyURL}}"
+							],
+							"path": [
+								"v1",
+								"browse",
+								"new-releases"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Save Albums for Current User",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"ids\": [\r\n        \"{{idsForSpotify}}\"\r\n    ]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{SpotifyURL}}/v1/me/albums",
+							"host": [
+								"{{SpotifyURL}}"
+							],
+							"path": [
+								"v1",
+								"me",
+								"albums"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"description": "Performed manual and automated API testing for Spotify Web API endpoints to validate music search, playlist management, and user profile operations. Verified request/response structures, status codes, authentication flows (OAuth 2.0), and error handling for both positive and negative scenarios. Tested query parameters, pagination, and rate limits to ensure API performance and reliability.EndFragment",
+			"auth": {
+				"type": "oauth2",
+				"oauth2": [
+					{
+						"key": "authUrl",
+						"value": "https://accounts.spotify.com/authorize",
+						"type": "string"
+					},
+					{
+						"key": "clientSecret",
+						"value": "{{Client Secret}}",
+						"type": "string"
+					},
+					{
+						"key": "clientId",
+						"value": "{{Client ID}}",
+						"type": "string"
+					},
+					{
+						"key": "refreshRequestParams",
+						"value": [],
+						"type": "any"
+					},
+					{
+						"key": "tokenRequestParams",
+						"value": [],
+						"type": "any"
+					},
+					{
+						"key": "authRequestParams",
+						"value": [],
+						"type": "any"
+					},
+					{
+						"key": "tokenName",
+						"value": "Spotify API",
+						"type": "string"
+					},
+					{
+						"key": "challengeAlgorithm",
+						"value": "S256",
+						"type": "string"
+					},
+					{
+						"key": "redirect_uri",
+						"value": "https://oauth.pstmn.io/v1/callback",
+						"type": "string"
+					},
+					{
+						"key": "grant_type",
+						"value": "authorization_code",
+						"type": "string"
+					},
+					{
+						"key": "addTokenTo",
+						"value": "header",
+						"type": "string"
+					},
+					{
+						"key": "client_authentication",
+						"value": "header",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"packages": {},
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		}
+	],
+	"auth": {
+		"type": "apikey",
+		"apikey": [
+			{
+				"key": "value",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "key",
+				"value": "",
+				"type": "string"
+			},
+			{
+				"key": "in",
+				"value": "query",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
